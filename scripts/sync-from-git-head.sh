@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pin flake.nix to upstream awebai/aweb HEAD (rev, source hash, unstable-<date> version).
+# Pin flake.nix to upstream awebai/aweb HEAD (rev, source hash, unstable-<date> version; never touch .github/workflows: app token cannot push them).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 repo=awebai/aweb
@@ -13,7 +13,6 @@ sed -i -E \
   -e "s/$old/$new/g" \
   -e "s|(hash = )\"sha256-[^\"]+\"|\1\"$hash\"|" \
   -e "s/unstable-[0-9]{4}-[0-9]{2}-[0-9]{2}/unstable-$date/g" flake.nix
-sed -i -E "s/unstable-[0-9]{4}-[0-9]{2}-[0-9]{2}/unstable-$date/g" .github/workflows/publish.yml
 echo "bumped $old -> $new"
 # Refresh Go vendorHash: build with a fake hash and read the real one from the mismatch.
 fake="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
