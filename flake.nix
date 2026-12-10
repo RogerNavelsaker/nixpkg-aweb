@@ -32,11 +32,11 @@
       systems = [ "x86_64-linux" ];
       source = nixpkgs.legacyPackages.x86_64-linux.fetchFromGitHub {
         owner = "awebai"; repo = "aweb";
-        rev = "8a93651be7d3629b3710ce6eb4e7646a0d757422";
-        hash = "sha256-rTq0c7seYWQrPxy3dQmE1RKgTnuIjzu2YGSeQsurH6s=";
+        rev = "ca6cd2add923ee807ef896793991e8c3615076e9";
+        hash = "sha256-rKpV+eMManWD70B+legVu5tNGCEJwsrAsTgsmuj1+PY=";
       };
       buildCli = pkgs: { pname, subPackage }: pkgs.buildGoModule {
-        inherit pname; version = "unstable-2026-11-29"; src = source;
+        inherit pname; version = "unstable-2026-12-09"; src = source;
         sourceRoot = "source/cli/go";
         vendorHash = "sha256-VA2GEjPDUaQySEW1V3O2GeI7tX58llVepDMZz7D7rmc=";
         subPackages = [ subPackage ]; doCheck = false; ldflags = [ "-s" "-w" ];
@@ -60,7 +60,7 @@
               python = mkPythonSet pkgs root;
               environment = python.set.mkVirtualEnv "${name}-environment" python.workspace.deps.default;
               image = pkgs.dockerTools.buildLayeredImage {
-                inherit name; tag = "unstable-2026-11-29"; maxLayers = 10;
+                inherit name; tag = "unstable-2026-12-09"; maxLayers = 10;
                 contents = [ environment pkgs.python312 pkgs.dockerTools.fakeNss pkgs.cacert pkgs.tzdata ];
                 fakeRootCommands = ''
                   mkdir -p ./tmp ./app
@@ -85,8 +85,8 @@
                 };
               };
             in { inherit environment image; };
-          awebService = mkService { name = "aweb"; root = "server"; program = "aweb"; port = 8000; revision = "8a93651be7d3629b3710ce6eb4e7646a0d757422"; };
-          awidService = mkService { name = "awid"; root = "awid"; program = "awid"; port = 8010; revision = "8a93651be7d3629b3710ce6eb4e7646a0d757422"; };
+          awebService = mkService { name = "aweb"; root = "server"; program = "aweb"; port = 8000; revision = "ca6cd2add923ee807ef896793991e8c3615076e9"; };
+          awidService = mkService { name = "awid"; root = "awid"; program = "awid"; port = 8010; revision = "ca6cd2add923ee807ef896793991e8c3615076e9"; };
         in {
           packages = { inherit aw aweb-a2a-gw; aweb-image = awebService.image; awid-image = awidService.image; default = aw; };
           checks = { aweb-image = awebService.image; awid-image = awidService.image; };
